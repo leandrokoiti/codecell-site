@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeCell — AI applied to your business</title>
+  <meta name="description" content="CodeCell designs and ships artificial intelligence that solves real problems inside your company. From strategy to automation your team actually uses every day. Campo Grande, MS, Brazil." />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CodeCell — AI applied to your business" />
+  <meta property="og:description" content="AI that's real is the one someone uses on a Monday. From strategy to automation in production — built in Campo Grande, MS, Brazil." />
+  <meta property="og:url" content="https://codecell.io/en/" />
+  <meta property="og:image" content="https://codecell.io/logo.png" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="pt_BR" />
+  <meta name="theme-color" content="#e7e1d6" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#160f1e" media="(prefers-color-scheme: dark)" />
+
+  <link rel="canonical" href="https://codecell.io/en/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://codecell.io/" />
+  <link rel="alternate" hreflang="en" href="https://codecell.io/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://codecell.io/" />
+
+  <link rel="icon" type="image/png" href="../logo.png" />
+
+  <!-- Type: Barlow Condensed (display) + Hanken Grotesk (body). GitHub Pages: no CSP, webfonts OK. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* warm greige world (light) */
+      --sand:     #e7e1d6;
+      --sand-2:   #ddd5c6;
+      --sand-3:   #d2c9b7;
+      --ink:      #241f2c;
+      --ink-soft: #423b4c;
+      --mut:      #6a6152;
+      --plum:     #6a2f8f;
+      --coral:    #cf5335;
+
+      --btn-bg:   var(--ink);
+      --btn-fg:   var(--sand);
+      --ground:   var(--sand);
+      --ground-2: var(--sand-2);
+
+      --maxw: 1120px;
+      --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+      --body: "Hanken Grotesk", system-ui, "Segoe UI", Roboto, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --sand:     #efe8dc;   /* text on dark */
+        --sand-2:   #cdc3b3;
+        --sand-3:   #a99f8e;
+        --ink:      #f0e9dd;   /* "ink" role flips to light for text */
+        --ink-soft: #cbc2b3;
+        --mut:      #9a8f9f;
+        --plum:     #c79fe6;
+        --coral:    #e0674a;
+
+        --btn-bg:   #efe8dc;
+        --btn-fg:   #1c1226;
+        --ground:   #160f1e;
+        --ground-2: #1e1528;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--body);
+      background: var(--ground);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      min-height: 100vh;
+    }
+
+    .cond {
+      font-family: var(--display);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .005em;
+    }
+
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 clamp(20px, 5vw, 56px);
+    }
+
+    /* ---- Header ---- */
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px 20px;
+      padding: 26px 0;
+    }
+    .brand img { height: 30px; width: auto; display: block; }
+    .brand .light-logo { display: none; }
+    @media (prefers-color-scheme: dark) {
+      .brand .dark-logo { display: none; }
+      .brand .light-logo { display: block; }
+    }
+    .where {
+      font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--mut); white-space: nowrap;
+    }
+    .navgroup { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; }
+    .nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; }
+    .nav a {
+      font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600;
+      color: var(--ink-soft); text-decoration: none; white-space: nowrap;
+    }
+    .nav a:hover { color: var(--plum); }
+
+    /* ---- Language switcher ---- */
+    .lang { display: flex; align-items: center; gap: 6px; }
+    .lang a {
+      display: inline-block; min-width: 24px; padding: 3px 4px 2px;
+      text-align: center;
+      font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600;
+      color: var(--ink-soft); text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: color .18s ease, border-color .18s ease;
+    }
+    .lang a:hover { color: var(--plum); }
+    .lang a[aria-current] {
+      color: var(--ink); font-weight: 700; border-bottom-color: var(--coral);
+    }
+    .lang .sep { color: var(--sand-3); font-size: 12px; line-height: 1; }
+    .vh {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
+      white-space: nowrap; border: 0;
+    }
+
+    /* ---- Hero / manifesto ---- */
+    .stage { padding: clamp(44px, 9vw, 108px) 0 clamp(32px, 5vw, 64px); }
+    .lbl {
+      font-size: 13.5px; font-weight: 700; letter-spacing: .02em;
+      color: var(--plum); margin-bottom: 26px;
+    }
+    h1 {
+      font-family: var(--display);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: clamp(3rem, 10.5vw, 8.4rem);
+      line-height: .84;
+      letter-spacing: -.005em;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+    h1 .u { color: var(--coral); }
+    .say {
+      margin-top: 34px;
+      max-width: 42ch;
+      font-size: clamp(1.12rem, 2vw, 1.5rem);
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+    .say b { color: var(--ink); font-weight: 700; }
+
+    .acts { display: flex; flex-wrap: wrap; gap: 16px 30px; align-items: center; margin-top: 42px; }
+    .cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; font-weight: 700; font-size: 15px;
+      background: var(--btn-bg); color: var(--btn-fg);
+      padding: 16px 32px; border-radius: 999px;
+      transition: background .18s ease, transform .18s ease;
+    }
+    .cta:hover { background: var(--plum); color: #fff; transform: translateY(-2px); }
+    .cta svg { width: 16px; height: 16px; }
+    .link {
+      color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px;
+      border-bottom: 2px solid var(--coral); padding-bottom: 2px;
+      transition: color .18s ease;
+    }
+    .link:hover { color: var(--plum); }
+
+    a:focus-visible, .cta:focus-visible {
+      outline: 2px solid var(--plum); outline-offset: 3px; border-radius: 4px;
+    }
+
+    /* ---- Three services ---- */
+    .three {
+      display: grid; gap: 0;
+      border-top: 2px solid var(--ink);
+      margin-top: clamp(52px, 8vw, 96px);
+    }
+    @media (min-width: 820px) { .three { grid-template-columns: repeat(3, 1fr); } }
+    .cell { padding: 32px 0 42px; border-bottom: 1px solid var(--ground-2); }
+    @media (min-width: 820px) {
+      .cell { border-bottom: none; border-right: 1px solid var(--sand-3); padding: 34px clamp(20px, 3vw, 36px) 44px 0; }
+      .cell:last-child { border-right: none; padding-right: 0; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .cell { border-color: #33283f; }
+      @media (min-width: 820px) { .cell { border-right-color: #33283f; } }
+    }
+    .cell h2 { font-size: 1.7rem; letter-spacing: .01em; margin-bottom: 12px; color: var(--ink); }
+    .cell p { color: var(--ink-soft); font-size: 1rem; line-height: 1.55; max-width: 34ch; }
+
+    /* ---- Own product ---- */
+    .product {
+      border-top: 2px solid var(--ink);
+      margin-top: clamp(40px, 6vw, 72px);
+      padding: clamp(28px, 4vw, 44px) 0 clamp(24px, 4vw, 40px);
+    }
+    .product .lbl { margin-bottom: 14px; }
+    .product h2 { font-size: clamp(1.8rem, 4.5vw, 2.7rem); line-height: 1; color: var(--ink); }
+    .product p { color: var(--ink-soft); max-width: 56ch; margin-top: 16px; }
+    .product .acts { margin-top: 24px; }
+
+    /* ---- Footer ---- */
+    footer {
+      display: flex; flex-wrap: wrap; gap: 6px 26px; justify-content: space-between;
+      padding: 36px 0 64px;
+      font-size: 12.5px; color: var(--mut); letter-spacing: .02em;
+    }
+    footer a { color: var(--ink-soft); text-decoration: none; }
+    footer a:hover { color: var(--plum); }
+    footer .legal { flex-basis: 100%; font-size: 11.5px; color: var(--mut); opacity: .85; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img class="dark-logo" src="../logo.png" alt="CodeCell" />
+        <img class="light-logo" src="../logo-white.png" alt="CodeCell" />
+      </div>
+      <div class="navgroup">
+        <nav class="nav" aria-label="Main navigation">
+          <a href="../social/en/">CodeCell Social</a>
+        </nav>
+        <nav class="lang" aria-label="Language">
+          <a href="../" hreflang="pt-BR" lang="pt-BR"><span aria-hidden="true">PT</span><span class="vh">Português</span></a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="./" hreflang="en" lang="en" aria-current="page"><span aria-hidden="true">EN</span><span class="vh">English</span></a>
+        </nav>
+      </div>
+      <span class="where">Built in Campo Grande, MS</span>
+    </header>
+
+    <main class="stage">
+      <p class="lbl">Artificial intelligence consultancy</p>
+      <h1>
+        AI that's real<br />
+        is the one <span class="u">someone<br />uses</span> on a Monday.
+      </h1>
+      <p class="say">
+        No promises from a stage. We sit down with your team, find where AI solves a real
+        problem and <b>ship it working</b> — measured, maintained and used day to day.
+      </p>
+      <div class="acts">
+        <a class="cta" href="mailto:contato@codecell.io?subject=Let%27s%20talk%20about%20AI%20at%20my%20company">
+          Let's talk
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="link" href="mailto:contato@codecell.io">contato@codecell.io</a>
+      </div>
+    </main>
+
+    <section class="three" aria-label="What we do">
+      <article class="cell">
+        <h2 class="cond">Assessment</h2>
+        <p>We find where AI creates real value and lay out a clear path — with cost, timeline and risk on the table.</p>
+      </article>
+      <article class="cell">
+        <h2 class="cond">Made to measure</h2>
+        <p>Automations, agents and integrations built for your process. No generic templates; code you own.</p>
+      </article>
+      <article class="cell">
+        <h2 class="cond">Adoption</h2>
+        <p>We train your team to run it on their own. We leave the room, the result stays.</p>
+      </article>
+    </section>
+
+    <section class="product" aria-labelledby="social-h">
+      <p class="lbl">Our own product</p>
+      <h2 class="cond" id="social-h">CodeCell Social</h2>
+      <p>
+        A web dashboard where small brands and independent creators connect their own Threads and
+        Instagram accounts and manage them in one place — publish, read the replies that come in,
+        answer them and follow mentions. It is our own product, built to the same standard as the
+        work we deliver in consulting.
+      </p>
+      <div class="acts">
+        <a class="link" href="../social/en/">Read about CodeCell Social</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© <span id="yr">2026</span> CodeCell</span>
+      <div>
+        <a href="../social/en/">CodeCell Social</a>
+        <span> · Campo Grande, MS · Brazil · </span>
+        <a href="mailto:contato@codecell.io">contato@codecell.io</a>
+      </div>
+      <p class="legal">
+        CodeCell is the trade name of LEANDRO KOITI OGURO TECNOLOGIA DA INFORMACAO LTDA ·
+        CNPJ 39.857.187/0001-80
+      </p>
+    </footer>
+  </div>
+
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -12,8 +12,15 @@
   <meta property="og:description" content="IA de verdade é a que alguém usa na segunda-feira. Da estratégia à automação em produção — feito em Campo Grande, MS." />
   <meta property="og:url" content="https://codecell.io" />
   <meta property="og:image" content="https://codecell.io/logo.png" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta name="theme-color" content="#e7e1d6" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#160f1e" media="(prefers-color-scheme: dark)" />
+
+  <link rel="canonical" href="https://codecell.io/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://codecell.io/" />
+  <link rel="alternate" hreflang="en" href="https://codecell.io/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://codecell.io/" />
 
   <link rel="icon" type="image/png" href="logo.png" />
 
@@ -103,12 +110,34 @@
       font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
       color: var(--mut); white-space: nowrap;
     }
+    .navgroup { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; }
     .nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; }
     .nav a {
       font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600;
       color: var(--ink-soft); text-decoration: none; white-space: nowrap;
     }
     .nav a:hover { color: var(--plum); }
+
+    /* ---- Language switcher ---- */
+    .lang { display: flex; align-items: center; gap: 6px; }
+    .lang a {
+      display: inline-block; min-width: 24px; padding: 3px 4px 2px;
+      text-align: center;
+      font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600;
+      color: var(--ink-soft); text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: color .18s ease, border-color .18s ease;
+    }
+    .lang a:hover { color: var(--plum); }
+    .lang a[aria-current] {
+      color: var(--ink); font-weight: 700; border-bottom-color: var(--coral);
+    }
+    .lang .sep { color: var(--sand-3); font-size: 12px; line-height: 1; }
+    .vh {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
+      white-space: nowrap; border: 0;
+    }
 
     /* ---- Hero / manifesto ---- */
     .stage { padding: clamp(44px, 9vw, 108px) 0 clamp(32px, 5vw, 64px); }
@@ -210,9 +239,16 @@
         <img class="dark-logo" src="logo.png" alt="CodeCell" />
         <img class="light-logo" src="logo-white.png" alt="CodeCell" />
       </div>
-      <nav class="nav" aria-label="Navegação principal">
-        <a href="social/">CodeCell Social</a>
-      </nav>
+      <div class="navgroup">
+        <nav class="nav" aria-label="Navegação principal">
+          <a href="social/">CodeCell Social</a>
+        </nav>
+        <nav class="lang" aria-label="Idioma">
+          <a href="./" hreflang="pt-BR" lang="pt-BR" aria-current="page"><span aria-hidden="true">PT</span><span class="vh">Português</span></a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="en/" hreflang="en" lang="en"><span aria-hidden="true">EN</span><span class="vh">English</span></a>
+        </nav>
+      </div>
       <span class="where">Feito em Campo Grande, MS</span>
     </header>
 
@@ -263,7 +299,6 @@
       </p>
       <div class="acts">
         <a class="link" href="social/">Conheça o CodeCell Social</a>
-        <a class="link" href="social/en/" hreflang="en" lang="en">English</a>
       </div>
     </section>
 

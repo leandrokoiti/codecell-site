@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--
+  GUARD PAGE — not part of the URL scheme, safe to delete.
+
+  The English pages of this site live at "<pt path> + en/", so the English product
+  page is /social/en/ (already published and cited to Meta). Because the English
+  homepage is /en/, someone may reasonably guess /en/social/ instead. This stub
+  exists only so that guess lands on the real page instead of a 404.
+
+  Do NOT put content here. The canonical English product page is /social/en/.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeCell Social — moved to codecell.io/social/en/</title>
+  <meta name="robots" content="noindex, follow" />
+  <meta http-equiv="refresh" content="0; url=../../social/en/" />
+  <link rel="canonical" href="https://codecell.io/social/en/" />
+  <link rel="icon" type="image/png" href="../../logo.png" />
+  <style>
+    :root {
+      --sand: #e7e1d6; --ink: #241f2c; --ink-soft: #423b4c; --plum: #6a2f8f; --coral: #cf5335;
+      --ground: var(--sand);
+      --body: "Hanken Grotesk", system-ui, "Segoe UI", Roboto, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --ink: #f0e9dd; --ink-soft: #cbc2b3; --plum: #c79fe6; --coral: #e0674a; --ground: #160f1e; }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--body); background: var(--ground); color: var(--ink);
+      line-height: 1.6; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 0 clamp(20px, 5vw, 56px);
+    }
+    main { max-width: 42ch; }
+    h1 {
+      font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+      font-weight: 800; text-transform: uppercase; letter-spacing: .005em;
+      font-size: clamp(1.8rem, 6vw, 2.6rem); line-height: 1; margin-bottom: 20px;
+    }
+    p { color: var(--ink-soft); margin-bottom: 20px; }
+    a {
+      color: var(--ink); text-decoration: none; font-weight: 600;
+      border-bottom: 2px solid var(--coral); padding-bottom: 2px;
+    }
+    a:hover { color: var(--plum); }
+    a:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>CodeCell Social</h1>
+    <p>The English CodeCell Social page lives at codecell.io/social/en/.</p>
+    <p><a href="../../social/en/">Continue to CodeCell Social</a></p>
+  </main>
+</body>
+</html>
