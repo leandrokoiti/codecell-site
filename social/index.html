@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeCell Social — Threads e Instagram em um painel só</title>
+  <meta name="description" content="CodeCell Social é um painel web para marcas pequenas e criadores independentes do Brasil cuidarem das próprias contas de Threads e Instagram: publicar, ler e responder respostas, acompanhar menções e encontrar conversas do seu nicho." />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CodeCell Social — Threads e Instagram em um painel só" />
+  <meta property="og:description" content="Painel web para marcas pequenas e criadores independentes do Brasil gerenciarem as próprias contas de Threads e Instagram. Feito em Campo Grande, MS." />
+  <meta property="og:url" content="https://codecell.io/social/" />
+  <meta property="og:image" content="https://codecell.io/logo.png" />
+  <meta name="theme-color" content="#e7e1d6" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#160f1e" media="(prefers-color-scheme: dark)" />
+
+  <link rel="canonical" href="https://codecell.io/social/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://codecell.io/social/" />
+  <link rel="alternate" hreflang="en" href="https://codecell.io/social/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://codecell.io/social/" />
+
+  <link rel="icon" type="image/png" href="../logo.png" />
+
+  <!-- Type: Barlow Condensed (display) + Hanken Grotesk (body). GitHub Pages: no CSP, webfonts OK. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* warm greige world (light) — same tokens as the homepage */
+      --sand:     #e7e1d6;
+      --sand-2:   #ddd5c6;
+      --sand-3:   #d2c9b7;
+      --ink:      #241f2c;
+      --ink-soft: #423b4c;
+      --mut:      #6a6152;
+      --plum:     #6a2f8f;
+      --coral:    #cf5335;
+
+      --btn-bg:   var(--ink);
+      --btn-fg:   var(--sand);
+      --ground:   var(--sand);
+      --ground-2: var(--sand-2);
+      --line:     var(--sand-3);
+
+      --maxw: 1120px;
+      --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+      --body: "Hanken Grotesk", system-ui, "Segoe UI", Roboto, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --sand:     #efe8dc;
+        --sand-2:   #cdc3b3;
+        --sand-3:   #a99f8e;
+        --ink:      #f0e9dd;
+        --ink-soft: #cbc2b3;
+        --mut:      #9a8f9f;
+        --plum:     #c79fe6;
+        --coral:    #e0674a;
+
+        --btn-bg:   #efe8dc;
+        --btn-fg:   #1c1226;
+        --ground:   #160f1e;
+        --ground-2: #1e1528;
+        --line:     #33283f;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--body);
+      background: var(--ground);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      min-height: 100vh;
+    }
+
+    .cond {
+      font-family: var(--display);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .005em;
+    }
+
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 clamp(20px, 5vw, 56px);
+    }
+
+    /* ---- Header ---- */
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px 20px;
+      padding: 26px 0;
+    }
+    .brand img { height: 30px; width: auto; display: block; }
+    .brand .light-logo { display: none; }
+    @media (prefers-color-scheme: dark) {
+      .brand .dark-logo { display: none; }
+      .brand .light-logo { display: block; }
+    }
+    .nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; }
+    .nav a {
+      font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600;
+      color: var(--ink-soft); text-decoration: none; white-space: nowrap;
+    }
+    .nav a:hover { color: var(--plum); }
+
+    /* ---- Hero ---- */
+    .stage { padding: clamp(30px, 6vw, 64px) 0 clamp(8px, 2vw, 20px); }
+    .lbl {
+      font-size: 13.5px; font-weight: 700; letter-spacing: .02em;
+      color: var(--plum); margin-bottom: 20px;
+    }
+    h1 {
+      font-family: var(--display);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: clamp(2.6rem, 8.5vw, 6rem);
+      line-height: .86;
+      letter-spacing: -.005em;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+    h1 .u { color: var(--coral); }
+    .say {
+      margin-top: 28px;
+      max-width: 46ch;
+      font-size: clamp(1.08rem, 1.8vw, 1.35rem);
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+    .say b { color: var(--ink); font-weight: 700; }
+
+    .acts { display: flex; flex-wrap: wrap; gap: 16px 30px; align-items: center; margin-top: 34px; }
+    .cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; font-weight: 700; font-size: 15px;
+      background: var(--btn-bg); color: var(--btn-fg);
+      padding: 16px 32px; border-radius: 999px;
+      transition: background .18s ease, transform .18s ease;
+    }
+    .cta:hover { background: var(--plum); color: #fff; transform: translateY(-2px); }
+    .cta svg { width: 16px; height: 16px; flex: none; }
+    .link {
+      color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px;
+      border-bottom: 2px solid var(--coral); padding-bottom: 2px;
+      transition: color .18s ease;
+    }
+    .link:hover { color: var(--plum); }
+
+    a:focus-visible, .cta:focus-visible {
+      outline: 2px solid var(--plum); outline-offset: 3px; border-radius: 4px;
+    }
+
+    /* ---- Section rhythm ---- */
+    .sec {
+      border-top: 2px solid var(--ink);
+      margin-top: clamp(48px, 7vw, 88px);
+      padding-top: clamp(28px, 4vw, 44px);
+    }
+    .sec > h2 {
+      font-family: var(--display); font-weight: 800; text-transform: uppercase;
+      font-size: clamp(1.8rem, 4.5vw, 2.7rem);
+      line-height: 1; letter-spacing: .005em;
+      color: var(--ink);
+    }
+    .sec > p, .sec > .prose p {
+      color: var(--ink-soft); max-width: 62ch; margin-top: 16px;
+    }
+
+    .list { margin-top: 14px; padding-left: 1.15em; list-style: square; }
+    .list li { color: var(--ink-soft); margin-bottom: 9px; max-width: 62ch; }
+    .list li::marker { color: var(--coral); }
+    .list b, .prose b { color: var(--ink); font-weight: 700; }
+
+    /* ---- Three columns (same motif as the homepage services grid) ---- */
+    .three { display: grid; gap: 0; margin-top: 30px; }
+    @media (min-width: 820px) { .three { grid-template-columns: repeat(3, 1fr); } }
+    .cell { padding: 26px 0 34px; border-bottom: 1px solid var(--line); }
+    .cell:last-child { border-bottom: none; }
+    @media (min-width: 820px) {
+      .cell { border-bottom: none; border-right: 1px solid var(--line); padding: 4px clamp(20px, 3vw, 36px) 34px 0; }
+      .cell:last-child { border-right: none; padding-right: 0; }
+    }
+    .cell h3 { font-size: 1.5rem; letter-spacing: .01em; color: var(--ink); }
+    .cell .list li { font-size: .98rem; line-height: 1.5; }
+
+    /* ---- Steps ---- */
+    .steps { list-style: none; counter-reset: step; display: grid; gap: 26px; margin-top: 30px; }
+    @media (min-width: 820px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 36px; } }
+    .steps li { border-top: 1px solid var(--line); padding-top: 14px; }
+    .steps li::before {
+      counter-increment: step;
+      content: counter(step, decimal-leading-zero);
+      display: block;
+      font-family: var(--display); font-weight: 800; font-size: 2rem; line-height: 1;
+      color: var(--coral); margin-bottom: 10px;
+    }
+    .steps h3 { font-size: 1.35rem; margin-bottom: 8px; color: var(--ink); }
+    .steps p { color: var(--ink-soft); font-size: .98rem; line-height: 1.55; }
+
+    /* ---- Provider box ---- */
+    .provider {
+      margin-top: 26px; max-width: 640px;
+      background: var(--ground-2);
+      border-left: 3px solid var(--coral);
+      padding: clamp(18px, 3.5vw, 26px) clamp(16px, 3.5vw, 28px);
+    }
+    .provider dl { display: grid; gap: 2px 26px; }
+    @media (min-width: 560px) { .provider dl { grid-template-columns: max-content 1fr; } }
+    .provider dt {
+      font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--mut); padding-top: 6px;
+    }
+    .provider dd { color: var(--ink); margin-bottom: 10px; overflow-wrap: anywhere; }
+    .provider a { color: var(--ink); }
+    .provider a:hover { color: var(--plum); }
+
+    .docs { display: flex; flex-wrap: wrap; gap: 14px 26px; margin-top: 26px; }
+
+    /* ---- Footer ---- */
+    footer {
+      display: flex; flex-wrap: wrap; gap: 6px 26px; justify-content: space-between;
+      padding: 36px 0 64px;
+      margin-top: clamp(48px, 7vw, 88px);
+      border-top: 1px solid var(--line);
+      font-size: 12.5px; color: var(--mut); letter-spacing: .02em;
+    }
+    footer a { color: var(--ink-soft); text-decoration: none; }
+    footer a:hover { color: var(--plum); }
+    footer .legal { flex-basis: 100%; font-size: 11.5px; color: var(--mut); opacity: .85; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../" aria-label="CodeCell — página inicial">
+        <img class="dark-logo" src="../logo.png" alt="CodeCell" />
+        <img class="light-logo" src="../logo-white.png" alt="CodeCell" />
+      </a>
+      <nav class="nav" aria-label="Navegação do produto">
+        <a href="../">Início</a>
+        <a href="#dados">Dados e privacidade</a>
+        <a href="en/" hreflang="en" lang="en">English</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="stage">
+        <p class="lbl">Produto CodeCell · Threads e Instagram</p>
+        <h1>CodeCell <span class="u">Social</span></h1>
+        <p class="say">
+          Um painel web onde marcas pequenas e criadores independentes do Brasil conectam as
+          <b>próprias</b> contas de Threads e Instagram e cuidam delas em um lugar só: publicar,
+          ler as respostas que chegam, responder e acompanhar menções.
+        </p>
+        <div class="acts">
+          <a class="cta" href="https://app.codecell.io">
+            Abrir o painel
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="link" href="#dados">Como tratamos os dados</a>
+        </div>
+      </div>
+
+      <section class="sec" aria-labelledby="quem">
+        <h2 id="quem">Para quem é</h2>
+        <div class="prose">
+          <p>
+            Para quem toca a própria marca: lojas pequenas, criadores independentes e times de uma
+            ou duas pessoas, no Brasil, que publicam no Threads e no Instagram e não têm estrutura
+            para acompanhar cada resposta e cada menção espalhada entre dois aplicativos.
+          </p>
+          <p>
+            Cada cliente tem o seu próprio espaço no painel, com as suas próprias contas conectadas.
+            <b>Um cliente nunca vê os dados de outro.</b>
+          </p>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="oque">
+        <h2 id="oque">O que ele faz</h2>
+        <p>
+          Cada recurso depende da permissão que você concedeu no login da Meta. O que você não
+          autorizar simplesmente não aparece habilitado no painel.
+        </p>
+        <div class="three">
+          <article class="cell">
+            <h3 class="cond">No Threads</h3>
+            <ul class="list">
+              <li>Publicar na conta conectada.</li>
+              <li>Ver as publicações já publicadas.</li>
+              <li>Ler as respostas que as publicações recebem e responder a elas.</li>
+              <li>Caixa de menções: ver onde a conta foi mencionada e responder dali.</li>
+              <li>Busca por palavra-chave em publicações públicas, para encontrar conversas do seu nicho e participar delas pela sua própria conta.</li>
+              <li>Excluir publicações que o próprio painel publicou.</li>
+            </ul>
+          </article>
+          <article class="cell">
+            <h3 class="cond">No Instagram</h3>
+            <ul class="list">
+              <li>Publicar na conta profissional conectada.</li>
+              <li>Ver as publicações já publicadas.</li>
+              <li>Ler os comentários que as publicações recebem e responder a eles.</li>
+            </ul>
+          </article>
+          <article class="cell">
+            <h3 class="cond">Em todo o painel</h3>
+            <ul class="list">
+              <li>Log de auditoria imutável: toda ação fica registrada com quem fez, o quê e quando.</li>
+              <li>Dados isolados por cliente, do login ao banco de dados.</li>
+              <li>Desconectar uma conta a qualquer momento, sem sair do painel.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="como">
+        <h2 id="como">Como funciona</h2>
+        <ol class="steps">
+          <li>
+            <h3 class="cond">Conecte a sua conta</h3>
+            <p>
+              Você entra no painel e conecta a sua conta pelo login oficial da Meta — login do
+              Threads ou login do Instagram Business. Nunca pedimos a sua senha: quem autentica
+              você é a Meta.
+            </p>
+          </li>
+          <li>
+            <h3 class="cond">Escolha as permissões</h3>
+            <p>
+              Na tela da Meta você vê exatamente quais permissões estão sendo pedidas e concede as
+              que quiser. O painel só usa cada permissão para o recurso correspondente.
+            </p>
+          </li>
+          <li>
+            <h3 class="cond">Gerencie de um lugar só</h3>
+            <p>
+              Publique, leia as respostas e as menções, responda e acompanhe o que a conta está
+              recebendo, sem trocar de aplicativo. Pode desconectar quando quiser.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="sec" id="dados" aria-labelledby="dados-h">
+        <h2 id="dados-h">Dados e privacidade</h2>
+        <p>
+          O painel usa os dados das plataformas da Meta apenas para entregar as funções que você
+          pediu, na conta que você conectou. Em resumo:
+        </p>
+        <ul class="list">
+          <li>
+            <b>Os dados só aparecem para o dono da conta.</b> O conteúdo que vem do Threads ou do
+            Instagram é exibido exclusivamente ao cliente cuja conta o originou.
+          </li>
+          <li>
+            <b>Nada é revendido nem redistribuído.</b> Não usamos dados de plataforma para montar
+            índice público, base de dados para terceiros ou produto de publicidade.
+          </li>
+          <li>
+            <b>A publicação acontece só na conta que autorizou.</b> O painel nunca publica em nome
+            de uma conta que não concedeu a permissão.
+          </li>
+          <li>
+            <b>A busca por palavra-chave serve para você entrar na conversa.</b> Os resultados de
+            publicações públicas do Threads são mostrados a você no painel para que responda pela
+            sua própria conta. Não montamos acervo de conteúdo de terceiros.
+          </li>
+          <li>
+            <b>Toda ação fica em log de auditoria imutável</b>, incluindo publicações, respostas e
+            buscas realizadas.
+          </li>
+          <li>
+            <b>Você pode sair quando quiser.</b> Desconectar a conta revoga o token junto à Meta; e
+            é possível apagar a conta e todos os dados associados.
+          </li>
+        </ul>
+        <p>
+          O uso de cada permissão da Meta, permissão por permissão, está descrito na Política de
+          Privacidade.
+        </p>
+        <div class="docs">
+          <a class="link" href="../privacy/">Política de Privacidade</a>
+          <a class="link" href="../terms/">Termos de Serviço</a>
+          <a class="link" href="../data-deletion/">Exclusão de dados</a>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="fornecedor">
+        <h2 id="fornecedor">Quem fornece o serviço</h2>
+        <p>
+          O CodeCell Social é desenvolvido e operado pela CodeCell, em Campo Grande, MS.
+        </p>
+        <div class="provider">
+          <dl>
+            <dt>Razão social</dt>
+            <dd>LEANDRO KOITI OGURO TECNOLOGIA DA INFORMACAO LTDA</dd>
+            <dt>Nome fantasia</dt>
+            <dd>CodeCell</dd>
+            <dt>CNPJ</dt>
+            <dd>39.857.187/0001-80</dd>
+            <dt>Endereço</dt>
+            <dd>Campo Grande, MS — Brasil</dd>
+            <dt>Contato</dt>
+            <dd><a href="mailto:contato@codecell.io">contato@codecell.io</a></dd>
+            <dt>Privacidade</dt>
+            <dd><a href="mailto:privacidade@codecell.io">privacidade@codecell.io</a></dd>
+            <dt>Painel</dt>
+            <dd><a href="https://app.codecell.io">app.codecell.io</a></dd>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="yr">2026</span> CodeCell</span>
+      <div>
+        <span>Campo Grande, MS · Brasil · </span>
+        <a href="mailto:contato@codecell.io">contato@codecell.io</a>
+      </div>
+      <p class="legal">
+        CodeCell é nome fantasia de LEANDRO KOITI OGURO TECNOLOGIA DA INFORMACAO LTDA ·
+        CNPJ 39.857.187/0001-80
+      </p>
+    </footer>
+  </div>
+
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>

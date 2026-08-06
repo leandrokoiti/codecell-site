@@ -89,7 +89,8 @@
 
     /* ---- Header ---- */
     header {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px 20px;
       padding: 26px 0;
     }
     .brand img { height: 30px; width: auto; display: block; }
@@ -102,6 +103,12 @@
       font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
       color: var(--mut); white-space: nowrap;
     }
+    .nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; }
+    .nav a {
+      font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600;
+      color: var(--ink-soft); text-decoration: none; white-space: nowrap;
+    }
+    .nav a:hover { color: var(--plum); }
 
     /* ---- Hero / manifesto ---- */
     .stage { padding: clamp(44px, 9vw, 108px) 0 clamp(32px, 5vw, 64px); }
@@ -169,6 +176,17 @@
     .cell h2 { font-size: 1.7rem; letter-spacing: .01em; margin-bottom: 12px; color: var(--ink); }
     .cell p { color: var(--ink-soft); font-size: 1rem; line-height: 1.55; max-width: 34ch; }
 
+    /* ---- Own product ---- */
+    .product {
+      border-top: 2px solid var(--ink);
+      margin-top: clamp(40px, 6vw, 72px);
+      padding: clamp(28px, 4vw, 44px) 0 clamp(24px, 4vw, 40px);
+    }
+    .product .lbl { margin-bottom: 14px; }
+    .product h2 { font-size: clamp(1.8rem, 4.5vw, 2.7rem); line-height: 1; color: var(--ink); }
+    .product p { color: var(--ink-soft); max-width: 56ch; margin-top: 16px; }
+    .product .acts { margin-top: 24px; }
+
     /* ---- Footer ---- */
     footer {
       display: flex; flex-wrap: wrap; gap: 6px 26px; justify-content: space-between;
@@ -192,6 +210,9 @@
         <img class="dark-logo" src="logo.png" alt="CodeCell" />
         <img class="light-logo" src="logo-white.png" alt="CodeCell" />
       </div>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="social/">CodeCell Social</a>
+      </nav>
       <span class="where">Feito em Campo Grande, MS</span>
     </header>
 
@@ -231,10 +252,26 @@
       </article>
     </section>
 
+    <section class="product" aria-labelledby="social-h">
+      <p class="lbl">Produto próprio</p>
+      <h2 class="cond" id="social-h">CodeCell Social</h2>
+      <p>
+        Painel web onde marcas pequenas e criadores independentes conectam as próprias contas de
+        Threads e Instagram e cuidam delas em um lugar só — publicar, ler as respostas que chegam,
+        responder e acompanhar menções. É o nosso produto, feito com a mesma régua do que
+        entregamos em consultoria.
+      </p>
+      <div class="acts">
+        <a class="link" href="social/">Conheça o CodeCell Social</a>
+        <a class="link" href="social/en/" hreflang="en" lang="en">English</a>
+      </div>
+    </section>
+
     <footer>
       <span>© <span id="yr">2026</span> CodeCell</span>
       <div>
-        <span>Campo Grande, MS · Brasil · </span>
+        <a href="social/">CodeCell Social</a>
+        <span> · Campo Grande, MS · Brasil · </span>
         <a href="mailto:contato@codecell.io">contato@codecell.io</a>
       </div>
       <p class="legal">
