@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CodeCell Social — Threads and Instagram in one dashboard</title>
-  <meta name="description" content="A web dashboard to run Threads and Instagram in one place: publish, answer replies and follow mentions. Built for small brands and solo creators." />
+  <title>CodeCell Social — Threads, Instagram and TikTok in one dashboard</title>
+  <meta name="description" content="A web dashboard to run Threads, Instagram and TikTok in one place: publish, answer replies and follow mentions. Built for small brands and solo creators." />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="CodeCell Social — Threads and Instagram in one dashboard" />
-  <meta property="og:description" content="A web dashboard for small brands and independent creators in Brazil to manage their own Threads and Instagram accounts. Built in Campo Grande, Brazil." />
+  <meta property="og:title" content="CodeCell Social — Threads, Instagram and TikTok in one dashboard" />
+  <meta property="og:description" content="A web dashboard for small brands and independent creators in Brazil to manage their own Threads, Instagram and TikTok accounts. Built in Campo Grande, Brazil." />
   <meta property="og:url" content="https://codecell.io/social/en/" />
   <meta property="og:image" content="https://codecell.io/logo.png" />
   <meta name="theme-color" content="#e7e1d6" media="(prefers-color-scheme: light)" />
@@ -205,7 +205,10 @@
 
     /* ---- Three columns (same motif as the homepage services grid) ---- */
     .three { display: grid; gap: 0; margin-top: 30px; }
-    @media (min-width: 820px) { .three { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 820px) { .three { grid-template-columns: repeat(2, 1fr); } }
+    /* End-of-row cells must not draw a divider into empty space. */
+    @media (min-width: 820px) and (max-width: 1099px) { .cell:nth-child(2n) { border-right: none; padding-right: 0; } }
+    @media (min-width: 1100px) { .three { grid-template-columns: repeat(4, 1fr); } }
     .cell { padding: 26px 0 34px; border-bottom: 1px solid var(--line); }
     .cell:last-child { border-bottom: none; }
     @media (min-width: 820px) {
@@ -288,12 +291,12 @@
 
     <main>
       <div class="stage">
-        <p class="lbl">A CodeCell product · Threads and Instagram</p>
+        <p class="lbl">A CodeCell product · Threads, Instagram and TikTok</p>
         <h1>CodeCell <span class="u">Social</span></h1>
         <p class="say">
           A web dashboard where small brands and independent creators in Brazil connect
-          <b>their own</b> Threads and Instagram accounts and manage them in one place: publish,
-          read the replies that come in, answer them and follow mentions.
+          <b>their own</b> Threads, Instagram and TikTok accounts and manage them in one place:
+          publish, read the replies that come in, answer them and follow mentions.
         </p>
         <div class="acts">
           <a class="cta" href="https://app.codecell.io">
@@ -309,8 +312,8 @@
         <div class="prose">
           <p>
             For people running their own brand: small shops, independent creators and one or
-            two-person teams in Brazil who post on Threads and Instagram and have no structure to
-            keep up with every reply and every mention scattered across two apps.
+            two-person teams in Brazil who post on Threads, Instagram and TikTok and have no structure
+            to keep up with every reply and every mention scattered across three apps.
           </p>
           <p>
             Each customer has their own space in the dashboard, with their own connected accounts.
@@ -322,8 +325,8 @@
       <section class="sec" aria-labelledby="what">
         <h2 id="what">What it does</h2>
         <p>
-          Every feature depends on the permission you granted during the Meta login. Whatever you
-          do not authorize simply is not enabled in the dashboard.
+          Every feature depends on the permission you granted when you connected the account.
+          Whatever you do not authorize simply is not enabled in the dashboard.
         </p>
         <div class="three">
           <article class="cell">
@@ -346,6 +349,16 @@
             </ul>
           </article>
           <article class="cell">
+            <h3 class="cond">On TikTok</h3>
+            <ul class="list">
+              <li>Post a video to the connected account, from an export screen that loads your current account settings each time it opens.</li>
+              <li>Choose who can watch each video, and whether comments, Duet and Stitch are allowed.</li>
+              <li>Disclose commercial content when a video promotes your own brand or a paid partnership.</li>
+              <li>Send a video to your TikTok inbox instead, to finish and publish it yourself in the TikTok app.</li>
+              <li>See the account's profile and follower, like and video counts alongside your other channels.</li>
+            </ul>
+          </article>
+          <article class="cell">
             <h3 class="cond">Across the dashboard</h3>
             <ul class="list">
               <li>Immutable audit log: every action is recorded with who did it, what and when.</li>
@@ -362,16 +375,17 @@
           <li>
             <h3 class="cond">Connect your account</h3>
             <p>
-              You sign in to the dashboard and connect your account through Meta's official login —
-              Threads login or Instagram Business login. We never ask for your password: Meta
-              authenticates you.
+              You sign in to the dashboard and connect your account through each platform's own
+              login — Threads login, Instagram Business login or TikTok Login Kit. We never ask for
+              your password: the platform authenticates you.
             </p>
           </li>
           <li>
             <h3 class="cond">Grant the permissions</h3>
             <p>
-              Meta's screen shows you exactly which permissions are being requested and you grant
-              the ones you want. The dashboard uses each permission only for its matching feature.
+              The platform's own screen shows you exactly which permissions are being requested and
+              you grant the ones you want. The dashboard uses each permission only for its matching
+              feature.
             </p>
           </li>
           <li>
@@ -387,13 +401,13 @@
       <section class="sec" id="data" aria-labelledby="data-h">
         <h2 id="data-h">Data and privacy</h2>
         <p>
-          The dashboard uses data from Meta's platforms only to deliver the features you asked for,
-          on the account you connected. In short:
+          The dashboard uses data from the connected platforms only to deliver the features you
+          asked for, on the account you connected. In short:
         </p>
         <ul class="list">
           <li>
-            <b>Platform data is only shown to the account owner.</b> Content coming from Threads or
-            Instagram is displayed exclusively to the customer whose account it came from.
+            <b>Platform data is only shown to the account owner.</b> Content coming from Threads,
+            Instagram or TikTok is displayed exclusively to the customer whose account it came from.
           </li>
           <li>
             <b>Nothing is resold or redistributed.</b> We do not use platform data to build a public
@@ -414,7 +428,8 @@
           </li>
           <li>
             <b>You can leave whenever you want.</b> Disconnecting an account revokes the token with
-            Meta, and you can delete your account together with all associated data.
+            the platform it belongs to, and you can delete your account together with all associated
+            data.
           </li>
         </ul>
         <p>

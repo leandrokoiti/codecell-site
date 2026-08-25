@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CodeCell Social — Threads e Instagram em um painel só</title>
-  <meta name="description" content="Painel web para conectar Threads e Instagram em um lugar só: publicar, responder comentários e acompanhar menções. Feito para marcas pequenas." />
+  <title>CodeCell Social — Threads, Instagram e TikTok em um painel só</title>
+  <meta name="description" content="Painel web para conectar Threads, Instagram e TikTok em um lugar só: publicar, responder comentários e acompanhar menções. Feito para marcas pequenas." />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="CodeCell Social — Threads e Instagram em um painel só" />
-  <meta property="og:description" content="Painel web para marcas pequenas e criadores independentes do Brasil gerenciarem as próprias contas de Threads e Instagram. Feito em Campo Grande, MS." />
+  <meta property="og:title" content="CodeCell Social — Threads, Instagram e TikTok em um painel só" />
+  <meta property="og:description" content="Painel web para marcas pequenas e criadores independentes do Brasil gerenciarem as próprias contas de Threads, Instagram e TikTok. Feito em Campo Grande, MS." />
   <meta property="og:url" content="https://codecell.io/social/" />
   <meta property="og:image" content="https://codecell.io/logo.png" />
   <meta name="theme-color" content="#e7e1d6" media="(prefers-color-scheme: light)" />
@@ -205,7 +205,10 @@
 
     /* ---- Three columns (same motif as the homepage services grid) ---- */
     .three { display: grid; gap: 0; margin-top: 30px; }
-    @media (min-width: 820px) { .three { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 820px) { .three { grid-template-columns: repeat(2, 1fr); } }
+    /* Célula de fim de linha não pode desenhar divisória em cima de espaço vazio. */
+    @media (min-width: 820px) and (max-width: 1099px) { .cell:nth-child(2n) { border-right: none; padding-right: 0; } }
+    @media (min-width: 1100px) { .three { grid-template-columns: repeat(4, 1fr); } }
     .cell { padding: 26px 0 34px; border-bottom: 1px solid var(--line); }
     .cell:last-child { border-bottom: none; }
     @media (min-width: 820px) {
@@ -288,12 +291,12 @@
 
     <main>
       <div class="stage">
-        <p class="lbl">Produto CodeCell · Threads e Instagram</p>
+        <p class="lbl">Produto CodeCell · Threads, Instagram e TikTok</p>
         <h1>CodeCell <span class="u">Social</span></h1>
         <p class="say">
           Um painel web onde marcas pequenas e criadores independentes do Brasil conectam as
-          <b>próprias</b> contas de Threads e Instagram e cuidam delas em um lugar só: publicar,
-          ler as respostas que chegam, responder e acompanhar menções.
+          <b>próprias</b> contas de Threads, Instagram e TikTok e cuidam delas em um lugar só:
+          publicar, ler as respostas que chegam, responder e acompanhar menções.
         </p>
         <div class="acts">
           <a class="cta" href="https://app.codecell.io">
@@ -309,8 +312,8 @@
         <div class="prose">
           <p>
             Para quem toca a própria marca: lojas pequenas, criadores independentes e times de uma
-            ou duas pessoas, no Brasil, que publicam no Threads e no Instagram e não têm estrutura
-            para acompanhar cada resposta e cada menção espalhada entre dois aplicativos.
+            ou duas pessoas, no Brasil, que publicam no Threads, no Instagram e no TikTok e não têm
+            estrutura para acompanhar cada resposta e cada menção espalhada entre três aplicativos.
           </p>
           <p>
             Cada cliente tem o seu próprio espaço no painel, com as suas próprias contas conectadas.
@@ -322,7 +325,7 @@
       <section class="sec" aria-labelledby="oque">
         <h2 id="oque">O que ele faz</h2>
         <p>
-          Cada recurso depende da permissão que você concedeu no login da Meta. O que você não
+          Cada recurso depende da permissão que você concedeu ao conectar a conta. O que você não
           autorizar simplesmente não aparece habilitado no painel.
         </p>
         <div class="three">
@@ -346,6 +349,16 @@
             </ul>
           </article>
           <article class="cell">
+            <h3 class="cond">No TikTok</h3>
+            <ul class="list">
+              <li>Publicar um vídeo na conta conectada, por uma tela de envio que carrega as configurações atuais da conta cada vez que abre.</li>
+              <li>Escolher quem pode assistir a cada vídeo e se comentário, Dueto e Stitch ficam liberados.</li>
+              <li>Declarar conteúdo comercial quando o vídeo promove a sua marca ou uma parceria paga.</li>
+              <li>Enviar o vídeo para a sua caixa do TikTok, para finalizar e publicar você mesmo no aplicativo.</li>
+              <li>Ver o perfil da conta e os números de seguidores, curtidas e vídeos junto dos outros canais.</li>
+            </ul>
+          </article>
+          <article class="cell">
             <h3 class="cond">Em todo o painel</h3>
             <ul class="list">
               <li>Log de auditoria imutável: toda ação fica registrada com quem fez, o que fez e quando.</li>
@@ -362,16 +375,16 @@
           <li>
             <h3 class="cond">Conecte a sua conta</h3>
             <p>
-              Você entra no painel e conecta a sua conta pelo login oficial da Meta — login do
-              Threads ou login do Instagram Business. Nunca pedimos a sua senha: quem autentica
-              você é a Meta.
+              Você entra no painel e conecta a sua conta pelo login oficial de cada plataforma —
+              login do Threads, login do Instagram Business ou Login Kit do TikTok. Nunca pedimos a
+              sua senha: quem autentica você é a plataforma.
             </p>
           </li>
           <li>
             <h3 class="cond">Escolha as permissões</h3>
             <p>
-              Na tela da Meta você vê exatamente quais permissões estão sendo pedidas e concede as
-              que quiser. O painel só usa cada permissão para o recurso correspondente.
+              Na tela da própria plataforma você vê exatamente quais permissões estão sendo pedidas
+              e concede as que quiser. O painel só usa cada permissão para o recurso correspondente.
             </p>
           </li>
           <li>
@@ -387,13 +400,13 @@
       <section class="sec" id="dados" aria-labelledby="dados-h">
         <h2 id="dados-h">Dados e privacidade</h2>
         <p>
-          O painel usa os dados das plataformas da Meta apenas para entregar as funções que você
+          O painel usa os dados das plataformas conectadas apenas para entregar as funções que você
           pediu, na conta que você conectou. Em resumo:
         </p>
         <ul class="list">
           <li>
-            <b>Os dados só aparecem para o dono da conta.</b> O conteúdo que vem do Threads ou do
-            Instagram é exibido exclusivamente ao cliente cuja conta o originou.
+            <b>Os dados só aparecem para o dono da conta.</b> O conteúdo que vem do Threads, do
+            Instagram ou do TikTok é exibido exclusivamente ao cliente cuja conta o originou.
           </li>
           <li>
             <b>Nada é revendido nem redistribuído.</b> Não usamos dados de plataforma para montar
@@ -413,8 +426,8 @@
             buscas realizadas.
           </li>
           <li>
-            <b>Você pode sair quando quiser.</b> Desconectar a conta revoga o token junto à Meta, e
-            é possível apagar a conta e todos os dados associados.
+            <b>Você pode sair quando quiser.</b> Desconectar a conta revoga o token junto à
+            plataforma correspondente, e é possível apagar a conta e todos os dados associados.
           </li>
         </ul>
         <p>

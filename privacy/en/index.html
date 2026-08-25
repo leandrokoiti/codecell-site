@@ -64,14 +64,14 @@
     <p class="intro">
       This policy describes how CodeCell Social ("we", "the app") collects, uses, stores and
       deletes data when managing social media accounts on behalf of their holders. By connecting an
-      Instagram or Threads account, you agree to the practices below.
+      Instagram, Threads or TikTok account, you agree to the practices below.
     </p>
 
     <section>
       <h2>1. Data we collect</h2>
       <ul>
-        <li><strong>Account identity:</strong> the Instagram/Threads id and username of the connected account.</li>
-        <li><strong>Access tokens:</strong> OAuth tokens issued by Meta, required in order to operate on your behalf.</li>
+        <li><strong>Account identity:</strong> the Instagram/Threads id and username of the connected account; for TikTok, the app-scoped <code>open_id</code>, the display name, the username and the avatar.</li>
+        <li><strong>Access tokens:</strong> OAuth tokens issued by Meta or by TikTok, required in order to operate on your behalf.</li>
         <li><strong>Content:</strong> posts, comments, mentions and direct messages received, when you use the corresponding features.</li>
         <li><strong>App account data:</strong> the app user's email and organization.</li>
       </ul>
@@ -82,8 +82,8 @@
       <p>
         We use the data exclusively to provide the social media management functions you request:
         publishing and deleting content, moderating and replying to comments and mentions,
-        reading/triaging direct messages and searching public posts relevant to your niche. Each
-        Meta permission is used only for the corresponding feature:
+        reading/triaging direct messages, posting video to TikTok and searching public posts
+        relevant to your niche. Each permission is used only for the corresponding feature:
       </p>
       <ul>
         <li><code>instagram_business_basic</code> — identify the connected account.</li>
@@ -97,6 +97,15 @@
         <li><code>threads_manage_replies</code> — reply to and hide replies.</li>
         <li><code>threads_manage_mentions</code> — read and reply to mentions.</li>
         <li><code>threads_delete</code> — delete, at your request, posts created by you through the dashboard.</li>
+      </ul>
+      <p>The TikTok scopes are used as follows:</p>
+      <ul>
+        <li><code>user.info.basic</code> — identify the connected TikTok account (open_id, display name, avatar).</li>
+        <li><code>user.info.profile</code> — show the username, the profile link and the verified badge, so you can tell your accounts apart.</li>
+        <li><code>user.info.stats</code> — show your own follower, like and video counts in the dashboard.</li>
+        <li><code>video.list</code> — list your own public videos next to the posts from your other channels.</li>
+        <li><code>video.publish</code> — post a video to your account, with the privacy level and the interaction settings you chose on the export screen.</li>
+        <li><code>video.upload</code> — send a video to your TikTok inbox, for you to finish and publish yourself in the TikTok app.</li>
       </ul>
       <p>
         Regarding search results: the public posts returned by
@@ -129,8 +138,8 @@
       <h2>5. Retention and deletion</h2>
       <p>You control your data at any time:</p>
       <ul>
-        <li><strong>Disconnect:</strong> removing the Instagram or Threads connection in the dashboard revokes the corresponding token and stops collection.</li>
-        <li><strong>App removal:</strong> when you remove our app in the Instagram settings, Meta notifies us (deauthorization callback) and we revoke the corresponding connection.</li>
+        <li><strong>Disconnect:</strong> removing the Instagram, Threads or TikTok connection in the dashboard revokes the corresponding token and stops collection.</li>
+        <li><strong>App removal:</strong> when you remove our app in the Instagram settings, Meta notifies us (deauthorization callback) and we revoke the corresponding connection. Revoking access from TikTok's own "Manage app permissions" page has the same effect on the TikTok connection.</li>
         <li><strong>Data deletion request:</strong> we process the deletion request from Meta (data deletion callback), permanently removing the account's linked data and returning a confirmation code.</li>
         <li><strong>Account deletion:</strong> you can delete your account and organization, removing all associated personal data.</li>
       </ul>

@@ -51,14 +51,14 @@
     <p class="intro">
       Esta política descreve como o CodeCell Social ("nós", "aplicativo") coleta, usa, armazena e
       exclui dados ao gerenciar contas de redes sociais em nome dos seus titulares. Ao conectar uma
-      conta do Instagram ou do Threads, você concorda com as práticas abaixo.
+      conta do Instagram, do Threads ou do TikTok, você concorda com as práticas abaixo.
     </p>
 
     <section>
       <h2>1. Dados que coletamos</h2>
       <ul>
-        <li><strong>Identidade da conta:</strong> id e nome de usuário do Instagram/Threads da conta conectada.</li>
-        <li><strong>Tokens de acesso:</strong> tokens OAuth emitidos pela Meta, necessários para operar em seu nome.</li>
+        <li><strong>Identidade da conta:</strong> id e nome de usuário do Instagram/Threads da conta conectada; no TikTok, o <code>open_id</code> vinculado ao app, o nome de exibição, o nome de usuário e o avatar.</li>
+        <li><strong>Tokens de acesso:</strong> tokens OAuth emitidos pela Meta ou pelo TikTok, necessários para operar em seu nome.</li>
         <li><strong>Conteúdo:</strong> publicações, comentários, menções e mensagens diretas recebidas, quando você usa os recursos correspondentes.</li>
         <li><strong>Dados de conta do app:</strong> e-mail e organização do usuário do aplicativo.</li>
       </ul>
@@ -69,8 +69,8 @@
       <p>
         Usamos os dados exclusivamente para fornecer as funções de gerenciamento de mídias sociais que
         você solicita: publicar e excluir conteúdo, moderar e responder comentários e menções,
-        ler/triar mensagens diretas e buscar publicações públicas relevantes ao seu nicho. Cada
-        permissão da Meta é usada apenas para o recurso correspondente:
+        ler/triar mensagens diretas, publicar vídeo no TikTok e buscar publicações públicas
+        relevantes ao seu nicho. Cada permissão é usada apenas para o recurso correspondente:
       </p>
       <ul>
         <li><code>instagram_business_basic</code> — identificar a conta conectada.</li>
@@ -84,6 +84,15 @@
         <li><code>threads_manage_replies</code> — responder e ocultar respostas.</li>
         <li><code>threads_manage_mentions</code> — ler e responder menções.</li>
         <li><code>threads_delete</code> — excluir, a seu pedido, publicações criadas por você através do painel.</li>
+      </ul>
+      <p>As permissões do TikTok são usadas assim:</p>
+      <ul>
+        <li><code>user.info.basic</code> — identificar a conta do TikTok conectada (open_id, nome de exibição, avatar).</li>
+        <li><code>user.info.profile</code> — mostrar o nome de usuário, o link do perfil e o selo de verificado, para você distinguir as suas contas.</li>
+        <li><code>user.info.stats</code> — mostrar no painel os seus próprios números de seguidores, curtidas e vídeos.</li>
+        <li><code>video.list</code> — listar os seus próprios vídeos públicos ao lado das publicações dos outros canais.</li>
+        <li><code>video.publish</code> — publicar um vídeo na sua conta, com o nível de privacidade e as configurações de interação escolhidos por você na tela de envio.</li>
+        <li><code>video.upload</code> — enviar um vídeo para a sua caixa do TikTok, para você finalizar e publicar no aplicativo.</li>
       </ul>
       <p>
         Sobre os resultados de busca: as publicações públicas retornadas por
@@ -116,8 +125,8 @@
       <h2>5. Retenção e exclusão</h2>
       <p>Você controla seus dados a qualquer momento:</p>
       <ul>
-        <li><strong>Desconectar:</strong> remover a conexão do Instagram ou do Threads no painel revoga o token correspondente e interrompe a coleta.</li>
-        <li><strong>Remoção do app:</strong> ao remover nosso aplicativo nas configurações do Instagram, a Meta nos notifica (callback de desautorização) e revogamos a conexão correspondente.</li>
+        <li><strong>Desconectar:</strong> remover a conexão do Instagram, do Threads ou do TikTok no painel revoga o token correspondente e interrompe a coleta.</li>
+        <li><strong>Remoção do app:</strong> ao remover nosso aplicativo nas configurações do Instagram, a Meta nos notifica (callback de desautorização) e revogamos a conexão correspondente. Revogar o acesso na página "Gerenciar permissões de apps" do próprio TikTok tem o mesmo efeito sobre a conexão do TikTok.</li>
         <li><strong>Solicitação de exclusão de dados:</strong> processamos a solicitação de exclusão da Meta (callback de exclusão de dados), removendo permanentemente os dados vinculados da conta e retornando um código de confirmação.</li>
         <li><strong>Exclusão de conta:</strong> você pode excluir sua conta e organização, removendo todos os dados pessoais associados.</li>
       </ul>
