@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Conectando · CodeCell</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:36rem;margin:15vh auto;padding:0 1rem}</style>
+</head>
+<body>
+<h1>Voltando ao aplicativo</h1>
+<p>Se nada acontecer, <a id="go" href="http://localhost:5010/maiara/fanvue/callback">continue por aqui</a>.
+Isto só funciona no computador em que a conexão foi iniciada.</p>
+<noscript><p>Ative o JavaScript para concluir a conexão.</p></noscript>
+<script>
+  // Fanvue only accepts a public redirect URI, and the app runs on the operator's own machine. The
+  // target is fixed and only OAuth's own parameters go through. The code is useless without the PKCE
+  // verifier and the client secret, which never leave that machine.
+  var incoming = new URLSearchParams(location.search);
+  var target = new URL("http://localhost:5010/maiara/fanvue/callback");
+  ["code", "state", "error", "error_description"].forEach(function (name) {
+    if (incoming.has(name)) target.searchParams.set(name, incoming.get(name));
+  });
+  history.replaceState(null, "", location.pathname);
+  document.getElementById("go").href = target.href;
+  location.replace(target.href);
+</script>
+</body>
+</html>
